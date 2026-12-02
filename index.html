@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fi" data-theme="light">
+<html lang="fi" data-theme="light" class="nojs">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -59,10 +59,9 @@ header{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-
 .kicker{display:inline-block;font:800 12px/1 Manrope,system-ui,sans-serif;letter-spacing:.32em;padding-left:.32em;color:var(--y);margin:10px 0 14px;}
 [data-theme="light"] .kicker{color:var(--ink);}
 .hero h1{font:800 clamp(30px,10.4vw,60px)/1 Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:-.03em;}
-.hero h1 span{display:block;opacity:0;transform:scale(2.2);filter:blur(6px);animation:slam .42s cubic-bezier(.2,.9,.25,1.1) forwards;}
-.hero h1 span:nth-child(1){animation-delay:.15s}.hero h1 span:nth-child(2){animation-delay:.4s}.hero h1 span:nth-child(3){animation-delay:.65s}.hero h1 span:nth-child(4){animation-delay:.9s;color:var(--y);text-shadow:3px 3px 0 rgba(0,0,0,.25);}
+.hero h1 span{display:block;}
+.hero h1 span:nth-child(4){color:var(--y);text-shadow:3px 3px 0 rgba(0,0,0,.25);}
 [data-theme="light"] .hero h1 span:nth-child(4){color:var(--ink);text-shadow:3px 3px 0 #fff;}
-@keyframes slam{70%{opacity:1;transform:scale(.96);filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
 .hero p.lead{font-size:16px;opacity:.85;max-width:340px;margin:20px auto 26px;}
 .cta{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 28px;border-radius:12px;background:var(--y);color:var(--ink);font:800 17px/1 Manrope,system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;box-shadow:0 6px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s;}
 .cta:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35);}
@@ -125,9 +124,7 @@ details.older[open] summary::after{content:"−";}
 details.older .sub{margin-top:18px;}
 details.older h3{font:800 19px/1.2 Manrope,system-ui,sans-serif;margin:20px 0 4px;}
 details.older .ver{font-size:12px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase;}
-.ai{background:var(--surf);border:1px solid var(--bord);border-left:5px solid var(--y);border-radius:12px;padding:14px 16px;}
-.ai b{font:800 16px/1 Manrope,system-ui,sans-serif;}
-.ai .price{float:right;font-size:12px;font-weight:700;color:var(--green);}
+.section p.note{margin:22px 0 0;padding-left:14px;border-left:3px solid var(--y);}
 
 /* Teemakuvat: vaakarulla */
 .shots{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:6px -16px 0;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
@@ -156,6 +153,30 @@ details.older .ver{font-size:12px;color:var(--dim);letter-spacing:.06em;text-tra
 .step:last-of-type{margin-bottom:0;}
 .step .num{flex:none;width:28px;height:28px;border-radius:6px;background:var(--y);color:var(--ink);font:800 15px/28px Manrope,system-ui,sans-serif;text-align:center;}
 .steps-note{font-size:12px;color:var(--dim);margin-top:14px;padding-top:12px;border-top:1px solid var(--bord);}
+/* Miksi Järkäle: kolme lukua, ei kortteja */
+.miksi{display:grid;gap:26px;margin-top:8px;}
+.mk{border-top:3px solid var(--y);padding-top:16px;}
+.mk .big{font:800 58px/1 Manrope,system-ui,sans-serif;letter-spacing:-.04em;color:var(--text);display:flex;align-items:baseline;gap:10px;margin-bottom:12px;}
+.mk .big small{font:700 15px/1.2 Manrope,system-ui,sans-serif;letter-spacing:0;color:var(--dim);}
+.mk b{display:block;font:800 17px/1.25 Manrope,system-ui,sans-serif;margin-bottom:6px;}
+.mk span{display:block;font-size:14px;line-height:1.55;color:var(--dim);}
+@media (min-width:900px){
+  .miksi{grid-template-columns:repeat(3,1fr);gap:40px;margin-top:20px;}
+  .mk .big{font-size:76px;}
+  .mk b{font-size:19px;}
+  .mk span{font-size:15px;}
+}
+/* QR-koodi: vain tietokoneella (hiiri), puhelimessa ja tabletilla kotinäyttöohjeet */
+.qr{display:none;}
+@media (min-width:900px) and (hover:hover) and (pointer:fine){
+  .final .steps{display:none;}
+  .qr{display:flex;flex-direction:column;align-items:center;text-align:center;grid-column:2;grid-row:1/span 4;justify-self:end;width:100%;max-width:420px;background:var(--surf);color:var(--text);border-radius:20px;padding:30px 32px 28px;box-shadow:0 24px 60px rgba(0,0,0,.18);}
+  .qr .tag{margin-bottom:20px;}
+  .qr-code{background:#fff;padding:24px;border-radius:14px;border:1px solid var(--bord);line-height:0;}
+  .qr-code svg{display:block;}
+  .final .qr p{opacity:1;color:var(--dim);font-size:15px;margin:20px 0 8px;max-width:320px;}
+  .qr-url{font:800 15px/1 Manrope,system-ui,sans-serif;letter-spacing:.02em;color:var(--acc);}
+}
 footer{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;align-items:center;text-align:center;padding:20px 18px 26px;font-size:12px;color:var(--dim);border-top:1px solid var(--bord);}
 footer a{color:var(--dim);text-decoration:underline;text-underline-offset:2px;}
 footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-spacing:.02em;}
@@ -177,29 +198,31 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
   .demo-wrap{padding:0;}
   .demo{box-shadow:0 18px 50px rgba(0,0,0,.28);}
   .demo-cap{color:var(--hero-ink);opacity:.75;}
-  .section{padding-top:64px;padding-bottom:64px;}
-  .section h2{font-size:38px;max-width:760px;}
+  .section{padding-top:88px;padding-bottom:88px;}
+  .section h2{font-size:44px;letter-spacing:-.03em;max-width:780px;margin-bottom:16px;}
+  .section .tag{margin-bottom:16px;}
+  .feat{padding:22px;}
   .section>p,.section>.card+p{max-width:720px;font-size:15px;}
-  .why{grid-template-columns:repeat(3,1fr);gap:16px;}
-  .why .feat{flex-direction:column;}
-  .grid{grid-template-columns:repeat(5,1fr);gap:16px;}
+  .why{grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:28px;}
+  .grid{grid-template-columns:repeat(4,1fr);gap:16px;}
   .grid .span2{grid-column:auto;} /* 5 korttia yhdelle riville; puhelimessa viides koko levyinen */
-  .feat{padding:18px;}
-  .feat span{font-size:13px;}
+  .feat span{font-size:14px;line-height:1.55;}
+  .feat b{font-size:16px;margin-bottom:6px;}
   .card{padding:8px 24px;}
   #uutta .card,details.older .card{column-count:2;column-gap:40px;}
   .card .update{break-inside:avoid;}
-  .ai{max-width:720px;}
+  .section p.note{max-width:720px;}
   .m-only{display:none;}
   .shots{display:grid;grid-template-columns:repeat(9,1fr);gap:12px;overflow:visible;margin:10px 0 0;padding:0;}
-  .shots.themes{grid-template-columns:repeat(5,1fr);gap:20px;max-width:1100px;}
-  .shots.big{grid-template-columns:repeat(3,1fr);gap:28px;max-width:900px;}
+  .shots.themes{display:flex;flex-wrap:wrap;justify-content:center;gap:28px 20px;max-width:1100px;}
+  .shots.themes .shot{width:calc((100% - 80px)/5);}
+  .shots.big{grid-template-columns:repeat(3,1fr);gap:32px;max-width:920px;margin:28px auto 8px;}
   .shots.big .shot{width:auto;max-width:none;}
   .shot{width:auto;max-width:none;}
   .shot figcaption span{font-size:11px;}
   details.older{max-width:1100px;}
   .final{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-items:center;text-align:left;padding:72px max(32px,calc((100% - 1100px)/2));}
-  .final>*:not(.steps){grid-column:1;}
+  .final>*:not(.steps):not(.qr){grid-column:1;}
   .final .kicker{margin-bottom:0;}
   .final h2{font-size:56px;}
   .final .cta{justify-self:start;}
@@ -215,10 +238,54 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
 @media (min-width:3700px){body{zoom:2.6}}
 @media (min-width:4600px){body{zoom:3.2}}
 
-/* Paljastus vierittäessä */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .5s ease,transform .5s ease;}
-.rv.in{opacity:1;transform:none;}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.hero h1 span{opacity:1;transform:none;filter:none;}.rv{opacity:1;transform:none;}.stamp{opacity:.9;transform:rotate(-12deg);}}
+/* Viimeistely (12/2026): pinnat, varjot ja hover */
+:root{--ease:cubic-bezier(.16,1,.3,1);--sh1:0 1px 2px rgba(0,0,0,.25);--sh2:0 16px 40px rgba(0,0,0,.45);--shot-sh:0 18px 44px rgba(0,0,0,.45);}
+[data-theme="light"]{--sh1:0 1px 2px rgba(20,24,22,.05);--sh2:0 18px 40px rgba(20,24,22,.10);--shot-sh:0 20px 44px rgba(20,24,22,.14);}
+header{transition:background-color .3s,box-shadow .3s,border-color .3s;}
+header.sc{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px);box-shadow:0 8px 28px rgba(0,0,0,.08);}
+.feat{border-radius:16px;box-shadow:var(--sh1);transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .35s;}
+.shot img{box-shadow:var(--shot-sh);transition:transform .5s var(--ease),box-shadow .5s var(--ease);}
+.pill{transition:border-color .25s,transform .25s var(--ease);}
+.cta svg{transition:transform .3s var(--ease);}
+details.older summary{transition:border-color .25s;}
+@media (hover:hover){
+  .feat:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:color-mix(in srgb,var(--y) 55%,var(--bord));}
+  .shot:hover img{transform:translateY(-6px);}
+  .pill:hover{border-color:var(--y);transform:translateY(-1px);}
+  .cta:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,.35);}
+  .cta:hover svg{transform:translateX(3px) rotate(-8deg);}
+  .cta:active{transform:translateY(4px);box-shadow:0 2px 0 rgba(0,0,0,.35);}
+  .open-btn,.icon-btn{transition:transform .2s var(--ease),filter .2s;}
+  .open-btn:hover{filter:brightness(1.04);transform:translateY(-1px);}
+  .icon-btn:hover{transform:rotate(-12deg);}
+  details.older summary:hover{border-color:var(--y);}
+}
+@media (min-width:900px){
+  .why .feat{padding:24px;gap:16px;}
+  .why .feat .fi{width:44px;height:44px;border-radius:12px;}
+}
+
+/* Liike: vain jos käyttäjä ei ole pyytänyt vähennettyä liikettä */
+@media (prefers-reduced-motion:no-preference){
+  @keyframes rise{from{opacity:0;transform:translateY(.45em);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes float{50%{translate:0 -8px}}
+  .hero .kicker{animation:fadeUp .8s var(--ease) both .05s;}
+  .hero h1 span{animation:rise 1s var(--ease) both;}
+  .hero h1 span:nth-child(1){animation-delay:.12s}.hero h1 span:nth-child(2){animation-delay:.22s}.hero h1 span:nth-child(3){animation-delay:.32s}.hero h1 span:nth-child(4){animation-delay:.42s}
+  .hero p.lead{animation:fadeUp .9s var(--ease) both .6s;}
+  .hero .cta{animation:fadeUp .9s var(--ease) both .7s;}
+  .hero .hero-note{animation:fadeUp .9s var(--ease) both .8s;}
+  /* Osiot ja niiden kortit nousevat porrastetusti näkyviin */
+  html:not(.nojs) .rv{opacity:0;transform:translateY(24px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  html:not(.nojs) .rv.in{opacity:1;transform:none;}
+  html:not(.nojs) .rv .st{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease),box-shadow .35s var(--ease),border-color .35s;transition-delay:calc(var(--i,0) * 70ms + 150ms);}
+  html:not(.nojs) .rv.in .st{opacity:1;transform:none;}
+  html:not(.nojs) .rv.in.settled .st{transition-delay:0s;}
+  .top .demo-wrap.rv{transition-delay:.5s;}
+  @media (min-width:900px){.top .demo-wrap{animation:float 7s ease-in-out infinite 1.6s;}}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}.stamp{opacity:.9;transform:rotate(-12deg);}}
 .older.guide{margin-top:14px;} .older.guide .sub p{font-size:14px;}
 </style>
 </head>
@@ -246,7 +313,7 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
 
 <!-- LIIKKUVA DEMO -->
 <div class="demo-wrap rv">
-  <div class="demo" id="demo">
+  <div class="demo" id="demo" aria-hidden="true">
     <div class="demo-h"><b>Penkkipunnerrus</b><span>Viimeksi 80 × 8, 8, 7</span></div>
     <div class="d-row" data-r="0"><span class="n">1</span><div class="d-f kg"><i>−</i><span class="v">80</span><i>+</i></div><div class="d-f">8</div><div class="d-ck"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></div></div>
     <div class="d-row" data-r="1"><span class="n">2</span><div class="d-f kg"><i>−</i><span class="v">80</span><i>+</i></div><div class="d-f">8</div><div class="d-ck"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></div></div>
@@ -258,16 +325,14 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
 <div class="stripes b top-stripes"></div>
 </div>
 
-<!-- MITÄ SEURAAT -->
-<section class="section rv" id="mita">
-  <span class="tag">Mitä seuraat</span>
-  <h2>Mitä haluat kirjata?</h2>
-  <p>Voit käyttää Järkälettä treenipäiväkirjana, kehon seurantaan tai molempiin.</p>
-  <div class="grid">
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div><b>Salitreeni</b><span>Treeniohjelmat, sarjat, painot ja toistot. Aiemmat tulokset kulkevat mukana seuraavaan treeniin.</span></div>
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="4"/><path d="M8 10.5a4.6 4.6 0 0 1 8 0"/><path d="M12 11.5l1.8-2.6"/></svg></div><b>Paino</b><span>Painokirjaukset, seitsemän päivän keskiarvo ja painon muutossuunta. Voit asettaa myös tavoitepainon.</span></div>
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/></svg></div><b>Kehon mitat</b><span>Ympärysmitat ja niiden muutokset. Halutessasi myös arvio rasvaprosentista ja rasvattoman massan indeksi eli FFMI.</span></div>
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2l1.6-2.5h6.4l1.6 2.5H20v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg></div><b>Kehityskuvat</b><span>Kuvat viikoittain ja kahden viikon vertailu rinnakkain.</span></div>
+<!-- MIKSI JÄRKÄLE -->
+<section class="section rv" id="miksi">
+  <span class="tag">Miksi Järkäle</span>
+  <h2>Kevyt kuin muistiinpanot</h2>
+  <div class="miksi">
+    <div class="mk"><div class="big">1<small>napautus</small></div><b>Nopea salilla</b><span>Treeni alkaa yhdellä napautuksella, ja sama sarja kuin viimeksi kuitataan yhdellä. Toimii myös ilman verkkoyhteyttä.</span></div>
+    <div class="mk"><div class="big">0<small>käyttäjätiliä</small></div><b>Tiedot pysyvät sinulla</b><span>Ei käyttäjätiliä eikä omaa palvelinta. Tiedot ovat puhelimessasi ja halutessasi omassa Google Drivessasi.</span></div>
+    <div class="mk"><div class="big">0<small>painoehdotusta</small></div><b>Näyttää, ei neuvo</b><span>Ei painoehdotuksia eikä pisteitä. Ohjelma on sinun tai valmentajasi, ja Järkäle näyttää, mitä tapahtuu.</span></div>
   </div>
 </section>
 
@@ -276,10 +341,15 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
   <span class="tag">Salitreeni</span>
   <h2>Oma ohjelma mukaan salille</h2>
   <div class="why">
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.2H6.6A1.6 1.6 0 0 0 5 4.8v14.4a1.6 1.6 0 0 0 1.6 1.6h10.8a1.6 1.6 0 0 0 1.6-1.6V7.7z"/><path d="M14.5 3.2v4.5H19M8.5 12.5h7M8.5 16h4.5"/></svg></div><div><b>Ohjelman lisääminen</b><span>Liitä ohjelma tekstinä esimerkiksi valmentajan viestistä, Wordista tai muistiinpanoista. Järkäle tunnistaa treenipäivät, liikkeet ja sarjatavoitteet. Tarkista esikatselu ennen tallennusta. Voit käyttää myös supersarjoja, pudotussarjoja, rest-pause-sarjoja ja liikkeen eri toistotavoitteita.</span></div></div>
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.8 5 13.4h6.6l-1 7.8 8-10.7h-6.7z"/></svg></div><div><b>Kirjaaminen treenin aikana</b><span>Edellisen treenin painot ja toistot näkyvät sarjojen pohjalla. Jos teet saman tuloksen, kuittaa sarja napauttamalla. Muuta lukuja − ja + -painikkeilla. Halutessasi voit kirjata myös sarjan rasittavuuden RPE- tai RIR-asteikolla.</span></div></div>
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div><div><b>Treeni ilman ohjelmaa</b><span>Aloita tyhjä treeni ja lisää liikkeet sitä mukaa kuin teet. Järkäle ehdottaa aiemmin käyttämiäsi liikkeitä ja näyttää niiden viime kerran tulokset. Voit tallentaa tehdyn treenin myöhemmin ohjelmaksi.</span></div></div>
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div><div><b>Vanha treenihistoria mukaan</b><span>Tuo aiemmat treenisi Strongin tai Hevyn vientitiedostosta. Näet vanhat ja uudet tulokset samassa historiassa.</span></div></div>
+    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.2H6.6A1.6 1.6 0 0 0 5 4.8v14.4a1.6 1.6 0 0 0 1.6 1.6h10.8a1.6 1.6 0 0 0 1.6-1.6V7.7z"/><path d="M14.5 3.2v4.5H19M8.5 12.5h7M8.5 16h4.5"/></svg></div><div><b>Ohjelman lisääminen</b><span>Liitä ohjelma tekstinä valmentajan viestistä, Wordista tai muistiinpanoista. Järkäle tunnistaa päivät, liikkeet ja sarjat. Myös supersarjat, pudotus- ja rest-pause-sarjat.</span></div></div>
+    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.8 5 13.4h6.6l-1 7.8 8-10.7h-6.7z"/></svg></div><div><b>Kirjaaminen treenin aikana</b><span>Viime kerran painot ja toistot ovat valmiina. Sama tulos kuitataan yhdellä napautuksella, muutos − ja + -painikkeilla. Halutessasi myös RPE tai RIR.</span></div></div>
+    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 7v10M17.5 7v10M3.5 9.5v5M20.5 9.5v5M6.5 12h11"/></svg></div><div><b>Treeni ilman ohjelmaa</b><span>Aloita tyhjä treeni ja lisää liikkeet sitä mukaa kuin teet. Aiemmat liikkeet ja niiden tulokset ovat mukana. Tallenna treeni halutessasi ohjelmaksi.</span></div></div>
+    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg></div><div><b>Vanha treenihistoria mukaan</b><span>Tuo aiemmat treenisi Strongista tai Hevystä. Vanhat ja uudet tulokset samassa historiassa.</span></div></div>
+  </div>
+  <div class="shots big">
+    <figure class="shot"><img src="kuvat/sali-tuonti.webp" alt="Ohjelman tuonnin esikatselu: kaksi treenipäivää ja liikkeet tavoitteineen" loading="lazy" width="420" height="855"><figcaption>1. Lisää ohjelma<span>Liitä ohjelma tekstinä ja tarkista tunnistetut päivät, liikkeet ja sarjat.</span></figcaption></figure>
+    <figure class="shot"><img src="kuvat/sali-treeni.webp" alt="Treeni käynnissä: viime kerran luvut valmiina ja ennätysmerkki" loading="lazy" width="420" height="855"><figcaption>2. Kirjaa treeni<span>Tallenna tekemäsi painot ja toistot. Seuraavalla kerralla ne ovat valmiina pohjalla.</span></figcaption></figure>
+    <figure class="shot"><img src="kuvat/sali-kehitys.webp" alt="Liikkeen kehitys: paras sarja, viimeksi, arvioitu 1RM ja käyrä" loading="lazy" width="420" height="855"><figcaption>3. Katso aiemmat tulokset<span>Avaa liikkeen historia ja vertaa sarjoja eri treenikerroilta.</span></figcaption></figure>
   </div>
   <details class="older guide"><summary>Treenin käyttöohjeet</summary>
   <div class="sub">
@@ -298,10 +368,10 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
   <span class="tag">Kehon seuranta</span>
   <h2>Paino, mitat ja kehityskuvat</h2>
   <div class="why">
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="4"/><path d="M8 10.5a4.6 4.6 0 0 1 8 0"/><path d="M12 11.5l1.8-2.6"/></svg></div><div><b>Paino</b><span>Kirjaa paino ja seuraa seitsemän päivän keskiarvoa. Keskiarvosta näet painon suunnan yksittäisiä punnituksia helpommin. Halutessasi voit lisätä tavoitepainon.</span></div></div>
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/></svg></div><div><b>Kehon mitat</b><span>Tallenna esimerkiksi vyötärön, rinnan, käsivarsien ja reisien ympärysmitat ja näe muutos edelliseen mittaukseen ja seurannan alkuun. Mitoista saat laskennallisen arvion rasvaprosentista ja FFMI:stä.</span></div></div>
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2l1.6-2.5h6.4l1.6 2.5H20v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg></div><div><b>Kehityskuvat</b><span>Lisää kuvat edestä, sivulta ja takaa. Vertaa eri viikkojen kuvia rinnakkain ja katso samalla viikon painon keskiarvo.</span></div></div>
-    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5l6-6 4 4 8-8"/><path d="M15.2 6.5H21v5.8"/></svg></div><div><b>Trendit</b><span>Katso valitsemasi jakson kirjaukset ja vertaa niitä edelliseen jaksoon. Jokaisella seurannalla on oma näkymänsä, jossa näkyvät keskiarvo, käyrä ja kirjausten määrä.</span></div></div>
+    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="4"/><path d="M8 10.5a4.6 4.6 0 0 1 8 0"/><path d="M12 11.5l1.8-2.6"/></svg></div><div><b>Paino</b><span>Seitsemän päivän keskiarvo näyttää suunnan yksittäisiä punnituksia selvemmin. Halutessasi myös tavoitepaino.</span></div></div>
+    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="8" rx="1.5"/><path d="M7 8v3M11 8v4M15 8v3M19 8v2"/></svg></div><div><b>Kehon mitat</b><span>Ympärysmitat ja muutos edelliseen mittaukseen ja alkuun. Mitoista myös arvio rasvaprosentista ja FFMI:stä.</span></div></div>
+    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2l1.6-2.5h6.4l1.6 2.5H20v10.5H4z"/><circle cx="12" cy="13.5" r="3.4"/></svg></div><div><b>Kehityskuvat</b><span>Kuvat edestä, sivulta ja takaa. Vertaa kahta viikkoa rinnakkain.</span></div></div>
+    <div class="feat"><div class="fi"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5l6-6 4 4 8-8"/><path d="M15.2 6.5H21v5.8"/></svg></div><div><b>Trendit</b><span>Valitse jakso ja vertaa edelliseen. Jokaisella seurannalla keskiarvo, käyrä ja kirjausten määrä.</span></div></div>
   </div>
   <div class="shots big">
     <figure class="shot"><img src="kuvat/keho-mitat.webp" alt="Mitat-sivun kokonaiskuva: vyötärö, rasvaprosentti ja FFMI sekä muutos edelliseen mittaukseen" loading="lazy" width="420" height="855"><figcaption>Mitat<span>muutokset edelliseen mittaukseen ja seurannan alkuun</span></figcaption></figure>
@@ -318,23 +388,11 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
   </details>
 </section>
 
-<!-- KOLME VAIHETTA -->
-<section class="section rv">
-  <span class="tag">Näin pääset alkuun</span>
-  <h2>Näin kirjaat ensimmäisen treenin</h2>
-  <div class="shots big">
-    <figure class="shot"><img src="kuvat/sali-tuonti.webp" alt="Ohjelman tuonnin esikatselu: kaksi treenipäivää ja liikkeet tavoitteineen" loading="lazy" width="420" height="855"><figcaption>1. Lisää ohjelma<span>Liitä ohjelma tekstinä ja tarkista tunnistetut päivät, liikkeet ja sarjat.</span></figcaption></figure>
-    <figure class="shot"><img src="kuvat/sali-treeni.webp" alt="Treeni käynnissä: viime kerran luvut valmiina ja ennätysmerkki" loading="lazy" width="420" height="855"><figcaption>2. Kirjaa treeni<span>Tallenna tekemäsi painot ja toistot. Seuraavalla kerralla ne ovat valmiina pohjalla.</span></figcaption></figure>
-    <figure class="shot"><img src="kuvat/sali-kehitys.webp" alt="Liikkeen kehitys: paras sarja, viimeksi, arvioitu 1RM ja käyrä" loading="lazy" width="420" height="855"><figcaption>3. Katso aiemmat tulokset<span>Avaa liikkeen historia ja vertaa sarjoja eri treenikerroilta.</span></figcaption></figure>
-  </div>
-</section>
-
 <!-- OMAT SEURANNAT -->
 <section class="section rv">
   <span class="tag">Omat seurannat</span>
-  <h2>Valitse omat seurannat</h2>
-  <p>Ota käyttöön tarvitsemasi seurannat ja jätä muut pois. Voit muuttaa valintoja myöhemmin asetuksista.</p>
-  <p>Painon ja treenin lisäksi voit kirjata esimerkiksi unen määrää, omaa virettä ja palautumisen tunnetta.</p>
+  <h2>Se, mitä kello ei mittaa</h2>
+  <p>Uni, askeleet ja paino ovat kellossasi jo valmiina. Järkäleeseen kirjaat sen, mitä kello ei näe: miltä treeni tuntui, mihin sattui ja mikä päivässä oli poikkeavaa. Ota käyttöön vain tarvitsemasi seurannat.</p>
   <div class="pills">
     <span class="pill"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 8.8c0 5-8.4 10.7-8.4 10.7S3.6 13.8 3.6 8.8A4.3 4.3 0 0 1 12 6.6a4.3 4.3 0 0 1 8.4 2.2z"/><path d="M6.5 12.2h2.7l1.4-2.2 2.3 4.4 1.4-2.2h3.2"/></svg> Verenpaine</span>
     <span class="pill"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2s6 6.4 6 10.8a6 6 0 0 1-12 0C6 9.6 12 3.2 12 3.2z"/><path d="M9.3 14.4a2.8 2.8 0 0 0 2.4 2.6"/></svg> Verensokeri</span>
@@ -345,6 +403,7 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
     <span class="pill"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M16.5 3c-1.7 1.2-2.5 3.6-2.5 6.5 0 1.4.9 2.5 2.5 2.5v9"/></svg> Ruokavalio</span>
     <span class="pill"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 3.2H6.6A1.6 1.6 0 0 0 5 4.8v14.4a1.6 1.6 0 0 0 1.6 1.6h10.8a1.6 1.6 0 0 0 1.6-1.6V7.7z"/><path d="M14.5 3.2v4.5H19M8.5 12.5h7M8.5 16h4.5"/></svg> Vapaa huomio</span>
   </div>
+  <p class="note"><strong>Havaintoja kirjauksistasi.</strong> Tallennuksen jälkeen Järkäle voi näyttää lyhyen huomion, esimerkiksi ”Uni alle tavoitteen kolme päivää putkeen.” Halutessasi tekoäly kirjoittaa yhteenvedon valitsemastasi jaksosta, vain pyynnöstäsi ja omalla API-avaimellasi (palveluntarjoaja veloittaa käytöstä).</p>
 </section>
 
 <!-- ULKOASU -->
@@ -369,10 +428,8 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
 <section class="section rv">
   <span class="tag">Omat tiedot</span>
   <h2>Tiedot laitteellasi, varmuuskopio omassa Drivessa</h2>
-  <p>Järkäle tallentaa kirjaukset käyttämällesi laitteelle. Voit yhdistää oman Google Drivesi, jolloin kirjaukset, kehon mitat ja treenit varmuuskopioituvat sinne.</p>
-  <p>Kun vaihdat laitetta, yhdistä Järkäle samaan Google-tiliin palauttaaksesi tiedot.</p>
-  <p>Kehityskuvat eivät sisälly Drive-varmuuskopioon. Tallenna niistä erillinen varmuuskopio <strong>Tallenna kuvat</strong> -toiminnolla.</p>
-  <p><a href="tietosuoja.html">Lue tietosuojasta</a></p>
+  <p>Kirjaukset tallentuvat puhelimeesi. Yhdistä halutessasi oma Google Drive, niin tiedot varmuuskopioituvat sinne ja palaavat uudelle laitteelle samalla tilillä. Ei käyttäjätiliä, ei omaa palvelinta, ei analytiikkaa.</p>
+  <p>Kehityskuvista tehdään erillinen varmuuskopio <strong>Tallenna kuvat</strong> -toiminnolla. <a href="tietosuoja.html">Lue tietosuojasta</a></p>
   <details class="older guide"><summary>Google Driven yhdistäminen</summary>
   <div class="sub">
     <p><strong>Käyttöönotto:</strong> Asetukset → Varmuuskopio ja Drive → Yhdistä Google Driveen → valitse tili → hyväksy lupa. Googlen lupapyynnössä sovelluksen nimenä näkyy app.jarkale.com.</p>
@@ -382,143 +439,30 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
   </details>
 </section>
 
-<!-- YHTEENVEDOT -->
-<section class="section rv">
-  <span class="tag">Yhteenvedot</span>
-  <h2>Havaintoja omista kirjauksistasi</h2>
-  <p><strong>Päivän huomio.</strong> Tallennuksen jälkeen Järkäle voi näyttää lyhyen havainnon kirjauksistasi. Esimerkiksi: ”Uni alle tavoitteen kolme päivää putkeen.” Toiminto toimii myös ilman verkkoyhteyttä.</p>
-  <div class="ai"><b>Kirjallinen yhteenveto</b><p style="margin:6px 0 0;font-size:13px">Voit halutessasi pyytää tekoälyn kirjoittaman yhteenvedon valitsemastasi ajanjaksosta. Toiminto edellyttää omaa API-avainta. Palveluntarjoaja veloittaa käytöstä oman hinnastonsa mukaan. Yhteenveto tehdään vain pyynnöstäsi.</p></div>
-</section>
-
 <!-- UUTTA -->
 <section class="section rv" id="uutta">
-  <span class="tag">Uutta · 2.18.235 · joulukuu 2026</span>
+  <span class="tag">Uutta · joulukuu 2026</span>
   <h2>Viimeisimmät muutokset</h2>
   <div class="card">
     <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Tehdyt treenit kuukausittain.</strong> Valitse treeni (esim. Jalat), niin näet vain sen kerrat. Lista on jaettu kuukausiin.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ruokavalio (valinnainen).</strong> Liitä oma tai valmentajan ruokavalio sellaisenaan, esimerkiksi WhatsApp-viestistä, ja avaa se yhdellä napautuksella esimerkiksi kokatessa: päivätyypit välilehtinä, makrot aterioittain. Jos makroja ei ole, tekoäly lisää ne Finelin arvoista yhdellä kopioitavalla pyynnöllä. Poikkeavan ruokailun voi merkitä päivän poikkeamiin, ja halutessasi myös jokaisen päivän toteutumisen yhdellä napautuksella. Kaloreita Järkäle ei laske.</span></div>
+    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ruokavalio (valinnainen).</strong> Liitä oma tai valmentajan ruokavalio sellaisenaan ja avaa se yhdellä napautuksella: päivätyypit välilehtinä, makrot aterioittain. Kaloreita Järkäle ei laske.</span></div>
     <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Kirjaus riveinä.</strong> Paino, uni ja askeleet näkyvät matalina riveinä: luvut samassa linjassa ja − ja + vieressä. Uni näkyy aina minuutteineen.</span></div>
     <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Selkeämpi treenin lopetus.</strong> Lopussa on yksi päänappi, Lopeta ja tallenna. Jos vaihdoit liikkeen, näet mitä ohjelmaan muuttuu (esim. Dippi → JM press).</span></div>
     <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Tavoite muokattavissa kesken treenin.</strong> Napauta liikkeen tavoiteriviä ja kirjoita esim. 3x8-10.</span></div>
     <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Kehityskuvat.</strong> Lisää kuvia viikoittain ja vertaa kahta viikkoa rinnakkain.</span></div>
   </div>
-  <details class="older guide"><summary>Kaikki muutokset</summary>
-  <div class="sub"><div class="card">
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Uudistetut trendit.</strong> Keskiarvo, käyrä ja kirjausten määrä löytyvät samasta näkymästä. Jaksojen väliset muutokset näkyvät yhteenvedossa.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Treeni ilman ohjelmaa.</strong> Aloita tyhjä treeni, lisää liikkeet ja tallenna kokonaisuus halutessasi ohjelmaksi.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Aiemmat sarjat näkyviin treenin aikana.</strong> Napauta Viimeksi-riviä nähdäksesi liikkeen aiemmat treenikerrat.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ennätykset trendeissä.</strong> Salitreenien kohdalla näkyvät jakson ennätykset ja aiempi paras. Laskeneita liikkeitä ei luokitella, koska painon hakeminen tai kevennys ei ole heikentymistä.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Mitat ilman luokkia.</strong> Rasvaprosentin ja FFMI:n vieressä ei enää ole luokkaa (esim. Keskitaso). Yleiset viiterajat löytyvät kohdasta Mistä luvut tulevat?</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Verenpaine ja verensokeri käyränä.</strong> Käyrä näkyy myös, kun mittaat harvoin, esimerkiksi kerran viikossa.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Lääkkeet omana kohtanaan.</strong> Lääkkeet löytyvät Asetuksista omana osionaan. Lomake näyttää kerta-annoksen viikkomäärän, ja lääkkeelle voi lisätä muistiinpanon.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Vihkomerkinnät ohjelmassa.</strong> Kyykky 140x5x3 ja nousevat sarjat kuten 100x5, 120x3, 140x1 tunnistetaan. Prosentit jäävät ohjeeksi.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Isompi teksti.</strong> Tekstin koko Normaali, Iso tai Järkäle kohdassa Asetukset → Ulkoasu. Asettelu mukautuu, joten kaikki mahtuu ruudulle.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Useampi ohjelma rinnakkain.</strong> Kaikkien ohjelmien päivät näkyvät Treeni-välilehdellä, joten ohjelmaa ei tarvitse vaihtaa ennen treeniä.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Liikkeen historia pysyy koossa.</strong> Samankaltaiset liikkeet ehdotetaan nimeä kirjoittaessa. Väärin kirjatun liikkeen voi vaihtaa, ja eri nimillä kirjatut liikkeet voi yhdistää. Yhdistämisen voi perua.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Treenin kuva talteen.</strong> Jaa-valinnassa on Tallenna kuva, jolla kuva tallentuu puhelimeen.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Useampi laite.</strong> Jos samaa treeniä muokataan kahdella laitteella ennen synkronointia, molempien sarjat säilyvät. iPhonen selaimessa Järkäle kertoo, mitkä tiedot ovat vaarassa kadota.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Keskeneräinen mittaus säilyy.</strong> Jos puhelin sulkee Järkäleen ennen tallennusta, mittaukset ja liitetty ohjelmateksti palautuvat.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>FFMI myös ihopoimuista.</strong> Ihopoimumittauksesta lasketaan oma FFMI Navy-arvion rinnalle. Arviot voivat erota selvästi.</span></div>
-  </div></div>
-  </details>
-</section>
+  </section>
 
-<!-- AIEMMAT -->
-<section class="section rv">
-  <details class="older">
-    <summary>Aiemmat versiot</summary>
-    <div class="sub">
-      <span class="ver">2.18.172 · marraskuu 2026</span><h3>Tabletti, tietokone ja palaute</h3>
-      <div class="card">
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Tabletilla ja tietokoneella.</strong> Näkymä levenee näytön mukaan, ja tietokoneella valikko on vasemmassa reunassa. Kirjaa salilla puhelimella ja katso kehitystä isolta näytöltä. Puhelimessa kaikki pysyy ennallaan.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Palaute kehittäjälle.</strong> Asetusten lopussa on nappi, joka avaa sähköpostin valmiiksi osoitettuna.</span></div>
-      </div>
-    </div>
-    <div class="sub">
-      <span class="ver">2.18.151 · marraskuu 2026</span><h3>Kehitys pidemmältä ajalta ja oikeat ennätykset</h3>
-      <div class="card">
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Kehitys pidemmältä ajalta.</strong> Liikkeen käyrästä voi valita aikavälin: 3 kk, 6 kk, 1 v tai kaikki. Aiemmin käyrä näytti vain viimeisimmät kerrat.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ennätykset ovat oikeita.</strong> Ennätys on raskain paino tai paras suoritus, jossa paino ja toistot lasketaan yhteen. Kevyempi paino muutamalla lisätoistolla ei ole ennätys, jos olet tehnyt raskaammalla painolla kovemman sarjan. Ennätys kertoo, paljonko parani (esim. +5 kg tai +2 toistoa), ja treenin aikana näet liikkeen ennätyssarjan Viimeksi-rivin alla.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Katso treeni ennen aloitusta.</strong> Treenipäivän napautus näyttää liikkeet, tavoitteet ja viime kerran sarjat. Treeni alkaa Aloita treeni -napista.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Jaa kuukausi kuvana.</strong> Treenipäivät kalenterissa ja kuukauden aikana eniten kehittyneet liikkeet: Treeni → Tehdyt treenit → Jaa kuukausi.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ohjelma myös taulukosta.</strong> Ohjelman tuonti lukee taulukon, esimerkiksi ChatGPT:n tekemän ohjelman. Liitä se sellaisenaan kohtaan Treeni → Uusi ohjelma → Tuo tekstistä.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Rest-pause- ja pudotussarjat selkeämmiksi.</strong> Napauta R/P- tai DS-tunnistetta, niin näet, mitä se tarkoittaa. Ennen rest-pausea käynnistyy 15 sekunnin tauko, pudotussarjaan on valmiina viime kerran pudotuspaino, ja lisärivit näkyvät liikkeen historiassa.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Sarjat luettavammiksi.</strong> Painossa näkyy yksikkö: 54 kg × 8. Rest-pause näkyy muodossa R/P 6 toistoa ja pudotussarja DS 32,5 kg × 6.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Kirjaa-näkymä siistimpi.</strong> Salitreenipäivänä treeniosio on yksi rivi, josta voi täydentää rasituksen ja treenin kulun. Huomiokentät avautuvat linkistä, ja painon muutos ei ole enää punainen tai vihreä.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Luvut nopeammin.</strong> Pidä −/+ -nappia pohjassa, niin luku juoksee. Askeleet säätyvät 100 kerrallaan, ja tyhjä kenttä aloittaa viime päivien tasosta.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Tiedot tallessa.</strong> Jos Google Drive ei ole käytössä, treenin jälkeen muistutetaan, että tiedot ovat vain tässä puhelimessa. Drive-kohdassa näet, mitä Driveen on tallennettu. Instagramin tai Facebookin linkistä avattuna sovellus neuvoo avaamaan sen oikeassa selaimessa.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Korjauksia.</strong> Treeni ei enää hyppää seuraavaan liikkeeseen, kun liike on kesken. Tallennetun treenin muokkauksessa Tallenna-nappi pysyy näkyvissä.</span></div>
-      </div>
-    </div>
-    <div class="sub">
-      <span class="ver">2.18.120 · lokakuu 2026</span><h3>Historian tuonti, erikoistekniikat ja treeni ensin</h3>
-      <div class="card">
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Treenihistoria Strongista ja Hevystä.</strong> Treeni → Asetukset → Tuo treenihistoria ja sovelluksen vientitiedosto. Liikkeet voi yhdistää Järkäleen liikkeisiin ennen tuontia. Lämmittelysarjat jätetään pois, ja tuonnin voi perua.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ohjelman tuonti tarkemmaksi.</strong> Strongin Jaa treeni -teksti käy sellaisenaan. Wordista kopioidussa ohjelmassa supersarjat säilyvät, ja liikkeen perässä sulkeissa oleva ohje siirtyy liikkeen ohjeeksi.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Rest-pause- ja pudotussarjat.</strong> Ohjelman merkintä kuten ”+ R/P + DS” luo treeniin merkityt lisärivit, ja pudotussarjan paino ehdotetaan valmiiksi (30 % kevyempi). Lisärivin voi lisätä myös liikkeen ⋯-valikosta. Lisärivit eivät kasvata sarjamäärää eivätkä ole ennätyksiä.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Treeni ensin.</strong> Kesken jäänyt treeni avautuu suoraan, kun avaat sovelluksen. Jos kirjaat pelkkiä treenejä, sovellus aukeaa Treeni-välilehdelle. Suunniteltuna treenipäivänä Kirjaa-sivulla näkyy seuraava treeni ja Aloita-nappi (treenipäivät: Asetukset → Tavoitteet).</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Arkistointi helpommaksi.</strong> Kun tuot uuden ohjelman, sovellus kysyy, arkistoidaanko edellinen. Arkistoi-nappi on ohjelman muokkausnäkymän yläreunassa.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Vertailu omaan tasoon.</strong> Päivän tila kertoo, jos uni, palautuminen tai vire on ollut vähintään kolme päivää peräkkäin selvästi tavallista tasoasi alempana tai ylempänä. Trendit vertaa viime viikkoa omaan tasoosi.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Selkeämpi treenin yhteenveto ja jako.</strong> Sarjat liikkeen nimen alla, ennätykset omalla rivillään ja paras ennätys yläosassa. Liikkeiden huomiot lähtevät jakoon vain, jos valitset niin.</span></div>
-  </div>
-      <span class="ver" style="display:block;margin-top:18px">2.18.88 · lokakuu 2026</span><h3>Koettu rasittavuus ja selkeämmät treeniasetukset</h3>
-      <div class="card">
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Koettu rasittavuus (valinnainen).</strong> Treeni → Asetukset → Koettu rasittavuus: valitse RIR (montako toistoa olisi vielä jaksanut) tai RPE (kuinka raskas sarja oli). Sarjan alle tulee − / + -säädin. Harmaa arvo on ehdotus edellisestä sarjasta, eikä se tallennu ennen kuin napautat. Arvo näkyy edellisen kerran rivillä, yhteenvedossa ja liikkeen historiassa. Oletuksena pois.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Sarjarivi mukautuu.</strong> Ilman rasittavuuden kirjausta kentät ja napit ovat isompia. Kun se on päällä, rivi tiivistyy säätimen tieltä.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Treeniasetukset Treeniin.</strong> Taukoajastin, ääni, värinä, näyttö päällä, painon askel ja rasittavuus löytyvät Treeni-välilehden Asetukset-napista. Pääasetuksissa on vain Saliohjelmat-kytkin.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ohjelman tuonti sujuvammaksi.</strong> Tallenna-nappi pysyy näkyvissä pitkälläkin ohjelmalla, ohjelman oletusnimi on Oma ohjelma ja tallennuksen jälkeen päädyt suoraan Treeni-välilehden etusivulle.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Pelkkä treeni.</strong> Jos seuraat vain treenejä, Trendit näyttää vain treenit ja Mitat-välilehti piilotetaan, kunnes otat kehon seurannan käyttöön.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ensimmäinen treeni.</strong> Yhteenveto kertoo, että vertailu alkaa toisesta kerrasta. Aloitusnäyttö kysyy ensin, seuraatko treenejä, kehoa vai molempia.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Turvallisempi nollaus ja nopeampi käynnistys.</strong> Ennen nollausta ja palautusta tehdään turvakopio, ja Kumoa palauttaa tilan. Fontit ladataan omalta palvelimelta, joten sovellus avautuu nopeasti heikollakin verkolla.</span></div>
-  </div>
-
-      <span class="ver">2.18.76 · lokakuu 2026</span><h3>Uusi ilme ja selkeämpi kirjaus</h3>
-      <div class="card">
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Uusi logo ja nimi.</strong> Kotinäytön kuvake on nyt keltainen J. ja nimi Järkäle. Kuvake päivittyy, kun puhelin hakee sovelluksen tiedot uudelleen, mikä voi kestää muutaman päivän.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Kelluva alapalkki.</strong> Järkäle-, Kaurapuuro- ja Lasi-teemoissa alapalkki kelluu sisällön päällä, ja sisältö rullaa sen alta.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Uusi käynnistys.</strong> Järkäle-teemassa keltainen laatta putoaa ja tömähtää, J piirtyy siihen ja piste napsahtaa paikalleen.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Yläreuna teeman väriin.</strong> Puhelimen tilarivi on samaa väriä kuin sovelluksen yläosa kaikissa teemoissa, myös Lasissa.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Kivut tiiviimmin.</strong> Kun kivun taso on merkitty, kortti pienenee yhdeksi riviksi (esim. Hauis oikea · 1/5 · Ennallaan). Napauta riviä muokataksesi. Merkitsemätön kipu pysyy auki.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ennätysmerkki oikeaan kohtaan.</strong> Merkki näkyy sen kentän kohdalla, joka parani: uusi raskain paino kg-kentässä, enemmän toistoja toistokentässä. Sama ennätys merkitään vain kerran.</span></div>
-  </div>
-      <span class="ver" style="display:block;margin-top:18px">2.18.66 · lokakuu 2026</span><h3>Treeni sujuvammaksi</h3>
-      <div class="card">
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Painon − / + -napit.</strong> Seuraavana vuorossa olevan sarjan kg-kentässä on − ja +. Säätö lähtee edellisen kerran painosta, joten näppäimistöä ei tarvitse avata. Askeleen (0,5–5 kg, oletus 1,25) voi valita: Treeni → Asetukset.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Kiinnitetty huomio.</strong> Liikkeen huomion voi kiinnittää liikkeeseen (Huomio → Kiinnitä liikkeeseen), jolloin esim. "penkki 4, kahva keskelle" näkyy joka treenissä. Tavallinen huomio koskee vain sitä treeniä.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Liikkeet lihasryhmittäin.</strong> Liikkeiden tulokset ja kehitys on jaettu ryhmiin (rinta, selkä, olkapäät, kädet, jalat, muut). Ryhmä päätellään nimestä, ja sen voi vaihtaa liikkeen sivulla.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Tehdyt treenit ja lukutila.</strong> Tallennettu treeni avautuu yhteenvetona, ja sarjoja voi muuttaa Muokkaa treeniä -napista. Huomiot näkyvät yhteenvedossa.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Tallennusleima ja jako kuvana.</strong> Treenin tallennus lyö yhteenvetoon Järkäle-leiman. Jaa-napista treenin voi jakaa tekstinä tai kuvana teeman väreissä.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Uudet käynnistykset.</strong> Järkäle-teemassa musta järkäle putoaa ja halkeaa, Lasi kuplii ja Kaurapuuron lämpimät sävyt valuvat ruudulle.</span></div>
-    <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Pienempiä parannuksia.</strong> Arvioitu 1RM näkyy ennätysten yhteydessä ja liikkeen sivulla. Vahvistukset näkyvät Järkäleen omassa ikkunassa. Napit ovat isompia, ja Poista päivän kirjaus on Kirjaa-näkymän alimpana.</span></div>
-  </div>
-      <span class="ver" style="display:block;margin-top:18px">2.18.43 · lokakuu 2026</span><h3>Ennätykset ja teemat</h3>
-      <div class="card">
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Ennätyksen hetki.</strong> Ennätyssarjasta puhelin värähtää kahdesti ja liikkeen alle tulee rivi: uusi ennätys ja aiempi paras.</span></div>
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Selkeämpi Treeni-välilehti.</strong> Kierrossa seuraava päivä korostetaan, mutta minkä tahansa päivän voi aloittaa. Ohjelmat omana listanaan.</span></div>
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span><strong>Liikkeen historia jatkuu</strong>, vaikka nimen kirjoitusasu vaihtuisi (Hack-kyykky / Hack kyykky).</span></div>
-      </div>
-      <span class="ver" style="display:block;margin-top:18px">2.18 · lokakuu 2026</span><h3>Treeniin pienempiä parannuksia</h3>
-      <div class="card">
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span>Lopeta-kysely kysyy rasituksen ja treenin kulun, ja ne menevät suoraan päivän kirjaukseen.</span></div>
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span>Tuntuman valinta merkitsee liikkeen valmiiksi ja pienentää sen.</span></div>
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span>Puhelimen takaisin-ele palaa näkymä kerrallaan.</span></div>
-      </div>
-      <span class="ver" style="display:block;margin-top:18px">2.11 · lokakuu 2026</span><h3>Päiväseuranta</h3>
-      <div class="card">
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span>Viikkoyhteenveto maanantaisin: painon suunta, treenit, uni, kivut ja yksi havainto.</span></div>
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span>Jatkuuko kipu? Eilisen kivun tilanne yhdellä napautuksella.</span></div>
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span>Mitat-sivu, ihopoimumittaus ja Päivässä jotain poikkeavaa -merkintä.</span></div>
-        <div class="update"><span class="ck"><svg class="ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l4.6 4.5L19.5 7"/></svg></span><span>Trendit muistavat valintasi, ja päivää voi vaihtaa pyyhkäisemällä.</span></div>
-      </div>
-    </div>
-  </details>
-</section>
-
-<!-- KÄYTTÖÖNOTTO -->
 <section class="final">
   <h2>Avaa Järkäle ja aloita</h2>
   <p>Järkäle toimii suoraan selaimessa ilman rekisteröitymistä. Puhelimessa voit lisätä sen kotinäytölle.</p>
   <a class="cta" href="https://app.jarkale.com/">Avaa Järkäle <svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2.8 5 13.4h6.6l-1 7.8 8-10.7h-6.7z"/></svg></a>
+  <div class="qr">
+    <span class="tag">Avaa puhelimella</span>
+    <div class="qr-code"><svg viewBox="0 0 25 25" width="168" height="168" shape-rendering="crispEdges" role="img" aria-label="QR-koodi: app.jarkale.com"><path stroke="#0B0B0A" d="M0 0.5h7m1 0h2m1 0h2m1 0h1m3 0h7m-25 1h1m5 0h1m1 0h1m1 0h4m2 0h1m1 0h1m5 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m4 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m4 0h1m1 0h1m2 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-25 1h1m5 0h1m3 0h2m2 0h1m3 0h1m5 0h1m-25 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-13 1h2m1 0h1m-16 1h1m2 0h7m2 0h1m3 0h2m2 0h1m1 0h3m-25 1h1m4 0h1m5 0h5m1 0h1m1 0h5m-23 1h2m2 0h4m3 0h2m1 0h1m1 0h5m2 0h1m-24 1h1m1 0h1m3 0h4m4 0h4m2 0h4m-25 1h1m2 0h1m2 0h1m1 0h2m2 0h1m2 0h1m2 0h2m4 0h1m-25 1h1m2 0h3m1 0h1m2 0h1m2 0h5m2 0h1m2 0h1m-24 1h2m1 0h1m1 0h2m1 0h1m1 0h3m2 0h1m2 0h1m1 0h5m-25 1h1m1 0h1m1 0h2m1 0h1m1 0h1m1 0h1m4 0h1m1 0h2m1 0h2m1 0h1m-25 1h1m1 0h6m1 0h1m2 0h2m1 0h6m1 0h2m-16 1h1m2 0h3m2 0h1m3 0h1m1 0h2m-24 1h7m1 0h1m1 0h3m3 0h1m1 0h1m1 0h1m3 0h1m-25 1h1m5 0h1m1 0h3m1 0h2m1 0h2m3 0h1m3 0h1m-25 1h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m1 0h3m1 0h1m1 0h3m1 0h3m3 0h1m4 0h2m-25 1h1m1 0h3m1 0h1m3 0h2m3 0h3m2 0h5m-25 1h1m5 0h1m2 0h1m4 0h1m4 0h2m1 0h3m-25 1h7m1 0h3m1 0h1m1 0h1m1 0h2m3 0h1m2 0h1"/></svg></div>
+    <p>Skannaa koodi puhelimen kameralla, niin Järkäle aukeaa puhelimessa.</p>
+    <span class="qr-url">app.jarkale.com</span>
+  </div>
   <div class="steps">
     <span class="tag">Lisää Järkäle puhelimen kotinäytölle</span>
     <p class="steps-h"><strong>Android / Chrome</strong></p>
@@ -539,14 +483,17 @@ footer b{font:800 15px/1 Manrope,system-ui,sans-serif;color:var(--acc);letter-sp
 </div>
 
 <script>
-const html=document.documentElement, tbtn=document.getElementById('theme-btn');
+const html=document.documentElement; html.classList.remove('nojs'); const tbtn=document.getElementById('theme-btn');
 const SUN=`<svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.8v1.9M12 19.3v1.9M2.8 12h1.9M19.3 12h1.9M5.5 5.5l1.3 1.3M17.2 17.2l1.3 1.3M5.5 18.5l1.3-1.3M17.2 6.8l1.3-1.3"/></svg>`, MOON=`<svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 14.6A7.8 7.8 0 1 1 9.4 4.5a6.2 6.2 0 0 0 10.1 10.1z"/></svg>`;
 function setT(t){ html.setAttribute('data-theme',t); tbtn.innerHTML=t==='dark'?MOON:SUN; try{localStorage.setItem('esittely-theme',t);}catch(_){} }
 function toggleTheme(){ setT(html.getAttribute('data-theme')==='dark'?'light':'dark'); }
 try{ setT(localStorage.getItem('esittely-theme')||'light'); }catch(_){}
 // Paljastus vierittäessä
 const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const io='IntersectionObserver' in window&&!rm?new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }),{threshold:.12}):null;
+document.querySelectorAll('.miksi,.grid,.why,.shots,.pills').forEach(g=>[...g.children].forEach((c,i)=>{ c.classList.add('st'); c.style.setProperty('--i',Math.min(i,8)); }));
+const io='IntersectionObserver' in window&&!rm?new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ const t=e.target; t.classList.add('in'); io.unobserve(t); setTimeout(()=>t.classList.add('settled'),1600); } }),{threshold:.08,rootMargin:'0px 0px -6% 0px'}):null;
+// Yläpalkki saa varjon ja himmennyksen, kun sivua on vieritetty
+const hdr=document.querySelector('header'); const onSc=()=>hdr.classList.toggle('sc',scrollY>8); addEventListener('scroll',onSc,{passive:true}); onSc();
 document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
 // Demo-silmukka: sarjat kuitataan, + nostaa painoa, ennätys, leima
 const demo=document.getElementById('demo'), rows=[...demo.querySelectorAll('.d-row')];
